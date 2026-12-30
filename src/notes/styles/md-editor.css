@@ -1,0 +1,514 @@
+/* Hide fullscreen button in mobile */
+@media (max-width: 767px) {
+    .w-md-editor-toolbar button[data-name="fullscreen"] {
+      display: none !important;
+    }
+  }
+  
+  /* Reset all MDEditor backgrounds */
+  .w-md-editor,
+  .w-md-editor-show-live,
+  .w-md-editor-preview,
+  .w-md-editor-input,
+  .w-md-editor-text,
+  .w-md-editor-text-pre,
+  .w-md-editor-text-input,
+  .w-md-editor-text-pre > code,
+  .wmde-markdown-var,
+  .wmde-markdown,
+  .wmde-markdown-color {
+    background-color: transparent !important;
+    background: none !important;
+  }
+  
+  /* Remove borders and shadows */
+  .w-md-editor,
+  .w-md-editor-show-live {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Remove toolbar background */
+  .w-md-editor-toolbar {
+    background: none !important;
+    border-bottom: none !important;
+  }
+  
+  /* Toolbar button spacing */
+  .w-md-editor-toolbar {
+    display: flex !important;
+    gap: 0 !important;
+    padding: 3px !important;
+  }
+  
+  .w-md-editor-toolbar > button,
+  .w-md-editor-toolbar > div > button {
+    padding: 3px !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  .w-md-editor-toolbar svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  
+  /* Group buttons together */
+  .w-md-editor-toolbar > div {
+    display: flex !important;
+    gap: 0 !important;
+  }
+  
+  /* Style for the editor text area */
+  .w-md-editor-text-pre > code,
+  .w-md-editor-text-input {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: 1.6 !important;
+    color: inherit !important;
+  }
+  
+  /* Custom styles for markdown lists */
+  .w-md-editor-preview ul,
+  .w-md-editor-preview ol,
+  .wmde-markdown ul,
+  .wmde-markdown ol {
+    padding-left: 2em;
+    margin: 1em 0;
+    list-style-position: outside;
+  }
+  
+  .w-md-editor-preview ul,
+  .wmde-markdown ul {
+    list-style-type: disc !important;
+  }
+  
+  .w-md-editor-preview ol,
+  .wmde-markdown ol {
+    list-style-type: decimal !important;
+  }
+  
+  .w-md-editor-preview ul ul,
+  .wmde-markdown ul ul {
+    list-style-type: circle !important;
+  }
+  
+  .w-md-editor-preview ul ul ul,
+  .wmde-markdown ul ul ul {
+    list-style-type: square !important;
+  }
+  
+  /* Fix list item spacing */
+  .w-md-editor-preview li,
+  .wmde-markdown li {
+    margin: 0.5em 0;
+    display: list-item !important;
+  }
+  
+  /* Ensure list markers are visible */
+  .w-md-editor-preview ul li::marker,
+  .w-md-editor-preview ol li::marker,
+  .wmde-markdown ul li::marker,
+  .wmde-markdown ol li::marker {
+    color: currentColor !important;
+  }
+  
+  /* Override any default colors */
+  .w-md-editor,
+  .w-md-editor * {
+    color-scheme: inherit !important;
+  }
+  
+  /* Force text color inheritance */
+  .w-md-editor-text-pre,
+  .w-md-editor-text-input,
+  .w-md-editor-preview {
+    color: inherit !important;
+  }
+  
+  /* Remove any residual backgrounds */
+  .w-md-editor-content {
+    background: none !important;
+  }
+  
+  /* Target specific markdown preview elements */
+  .wmde-markdown-var,
+  [data-color-mode="light"] .wmde-markdown-var,
+  [data-color-mode="dark"] .wmde-markdown-var {
+    background-color: transparent !important;
+    background: none !important;
+  }
+  
+  /* Additional styles for markdown elements */
+  .wmde-markdown {
+    font-family: inherit !important;
+    color: inherit !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Ensure proper spacing and formatting for paragraphs */
+  .wmde-markdown p {
+    margin: 1em 0 !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Ensure proper spacing for paragraphs in view mode */
+  .wmde-markdown-wrapper .wmde-markdown p {
+    margin: 0.75em 0 !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+  }
+
+  /* Ensure proper formatting for lists in view mode */
+  .wmde-markdown-wrapper .wmde-markdown ul,
+  .wmde-markdown-wrapper .wmde-markdown ol {
+    padding-left: 1.5em !important;
+    margin: 0.75em 0 !important;
+    list-style-position: outside !important;
+  }
+
+  .wmde-markdown-wrapper .wmde-markdown li {
+    margin: 0.5em 0 !important;
+    line-height: 1.6 !important;
+    display: list-item !important;
+  }
+
+  /* Ensure proper spacing for nested lists */
+  .wmde-markdown-wrapper .wmde-markdown ul ul,
+  .wmde-markdown-wrapper .wmde-markdown ol ol,
+  .wmde-markdown-wrapper .wmde-markdown ul ol,
+  .wmde-markdown-wrapper .wmde-markdown ol ul {
+    margin-top: 0.5em !important;
+    margin-bottom: 0.5em !important;
+  }
+  
+  /* Style code blocks in preview */
+  .wmde-markdown code {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+    border-radius: 3px;
+    padding: 0.2em 0.4em;
+  }
+  
+  .dark .wmde-markdown code {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  
+  /* Style blockquotes */
+  .wmde-markdown blockquote {
+    border-left: 4px solid #3b82f6 !important; /* Blue border */
+    margin: 1em 0;
+    padding: 1em 1.5em;
+    background-color: rgba(59, 130, 246, 0.1) !important; /* Light blue background */
+    border-radius: 8px;
+    font-style: italic;
+  }
+
+  .dark .wmde-markdown blockquote {
+    background-color: rgba(59, 130, 246, 0.15) !important; /* Slightly more visible in dark mode */
+    border-left-color: #60a5fa !important; /* Lighter blue for dark mode */
+  }
+
+  /* Style checkboxes in task lists */
+  .wmde-markdown input[type="checkbox"],
+  .wmde-markdown-var input[type="checkbox"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    border: 2px solid #3b82f6 !important;
+    border-radius: 4px !important;
+    margin-right: 8px !important;
+    position: relative !important;
+    cursor: pointer !important;
+    background-color: transparent !important;
+    pointer-events: auto !important;
+  }
+
+  /* Принудительно включаем disabled чекбоксы */
+  .wmde-markdown input[type="checkbox"][disabled],
+  .wmde-markdown-var input[type="checkbox"][disabled] {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    border: 2px solid #3b82f6 !important;
+    border-radius: 4px !important;
+    margin-right: 8px !important;
+    position: relative !important;
+    background-color: transparent !important;
+  }
+
+  .wmde-markdown input[type="checkbox"]:checked,
+  .wmde-markdown-var input[type="checkbox"]:checked,
+  .wmde-markdown input[type="checkbox"][disabled]:checked,
+  .wmde-markdown-var input[type="checkbox"][disabled]:checked {
+    background-color: #3b82f6 !important;
+    border-color: #3b82f6 !important;
+  }
+
+  .wmde-markdown input[type="checkbox"]:checked::after,
+  .wmde-markdown-var input[type="checkbox"]:checked::after,
+  .wmde-markdown input[type="checkbox"][disabled]:checked::after,
+  .wmde-markdown-var input[type="checkbox"][disabled]:checked::after {
+    content: "✓" !important;
+    position: absolute !important;
+    top: -2px !important;
+    left: 2px !important;
+    color: white !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+  }
+
+  /* Dark mode checkbox styles */
+  .dark .wmde-markdown input[type="checkbox"],
+  .dark .wmde-markdown-var input[type="checkbox"],
+  .dark .wmde-markdown input[type="checkbox"][disabled],
+  .dark .wmde-markdown-var input[type="checkbox"][disabled] {
+    border-color: #60a5fa !important;
+  }
+
+  .dark .wmde-markdown input[type="checkbox"]:checked,
+  .dark .wmde-markdown-var input[type="checkbox"]:checked,
+  .dark .wmde-markdown input[type="checkbox"][disabled]:checked,
+  .dark .wmde-markdown-var input[type="checkbox"][disabled]:checked {
+    background-color: #60a5fa !important;
+    border-color: #60a5fa !important;
+  }
+
+
+
+  /* Hide scrollbar completely (fallback) */
+  .scrollbar-hide {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  /* Markdown content styles for view mode */
+  .markdown-content h1 {
+    font-size: 2em;
+    font-weight: bold;
+    margin: 1em 0 0.5em 0;
+  }
+
+  .markdown-content h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 1em 0 0.5em 0;
+  }
+
+  .markdown-content h3 {
+    font-size: 1.25em;
+    font-weight: bold;
+    margin: 1em 0 0.5em 0;
+  }
+
+  .markdown-content code {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+    padding: 0.2em 0.4em;
+    font-family: monospace;
+  }
+
+  .dark .markdown-content code {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .markdown-content blockquote {
+    border-left: 4px solid #3b82f6;
+    margin: 1em 0;
+    padding: 1em 1.5em;
+    background-color: rgba(59, 130, 246, 0.1);
+    border-radius: 8px;
+    font-style: italic;
+  }
+
+  .dark .markdown-content blockquote {
+    background-color: rgba(59, 130, 246, 0.15);
+    border-left-color: #60a5fa;
+  }
+
+  .markdown-content a {
+    color: #3b82f6;
+    text-decoration: underline;
+  }
+
+  .dark .markdown-content a {
+    color: #60a5fa;
+  }
+
+  .markdown-content li {
+    margin: 0.5em 0;
+    display: list-item !important;
+  }
+
+  .markdown-content ul {
+    list-style-type: disc !important;
+    padding-left: 2em;
+    margin: 1em 0;
+  }
+
+  .markdown-content ol {
+    list-style-type: decimal !important;
+    padding-left: 2em;
+    margin: 1em 0;
+  }
+
+  .markdown-content strong {
+    font-weight: bold;
+  }
+
+  .markdown-content em {
+    font-style: italic;
+  }
+
+  .markdown-content del {
+    text-decoration: line-through;
+  }
+
+  /* Highlight/mark styles */
+  .wmde-markdown mark,
+  .markdown-content mark {
+    background-color: #fef08a !important; /* Yellow highlight */
+    color: #000 !important;
+    padding: 0.1em 0.2em;
+    border-radius: 2px;
+  }
+
+  .dark .wmde-markdown mark,
+  .dark .markdown-content mark {
+    background-color: #fbbf24 !important; /* Darker yellow for dark mode */
+    color: #000 !important;
+  }
+
+  /* Markdown table styles for view mode */
+  .wmde-markdown table {
+    border-collapse: collapse;
+    margin: 1em 0;
+    width: 100%;
+  }
+
+  .wmde-markdown th,
+  .wmde-markdown td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .dark .wmde-markdown th,
+  .dark .wmde-markdown td {
+    border-color: #374151;
+  }
+
+  .wmde-markdown th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+  }
+
+  .dark .wmde-markdown th {
+    background-color: #374151;
+  }
+
+  .wmde-markdown tr:nth-child(even) {
+    background-color: #f8f9fa;
+  }
+
+  .dark .wmde-markdown tr:nth-child(even) {
+    background-color: #1f2937;
+  }
+
+  /* Ensure tables are responsive */
+  .wmde-markdown table {
+    overflow-x: auto;
+    display: block;
+    white-space: nowrap;
+  }
+
+  .wmde-markdown thead,
+  .wmde-markdown tbody,
+  .wmde-markdown tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .wmde-markdown table {
+    display: table;
+  }
+
+  /* Copy button styles for code blocks */
+  .copied {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 4px !important;
+    transition: background-color 0.2s ease !important;
+  }
+
+  .copied:hover {
+    background-color: rgba(59, 130, 246, 0.1) !important; /* Blue background on hover */
+  }
+
+  .dark .copied:hover {
+    background-color: rgba(59, 130, 246, 0.2) !important; /* Slightly more visible in dark mode */
+  }
+
+  /* Ensure the SVG icons inherit the color */
+  .copied svg {
+    color: #6b7280 !important; /* Gray color for icons */
+  }
+
+  .copied:hover svg {
+    color: #3b82f6 !important; /* Blue color on hover */
+  }
+  
+  /* Show markdown syntax on hover in live preview mode */
+  .w-md-editor-show-live .w-md-editor-text-input {
+    position: relative;
+  }
+  
+  /* Show markdown syntax hints on hover */
+  .w-md-editor-text-input:hover::before {
+    content: attr(data-markdown-hint);
+    position: absolute;
+    left: -100px;
+    top: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 1000;
+    pointer-events: none;
+  }
+  
+  .dark .w-md-editor-text-input:hover::before {
+    background: rgba(255, 255, 255, 0.9);
+    color: black;
+  }
+  
+  /* Style for live preview to show formatting immediately */
+  .w-md-editor-show-live .w-md-editor-preview {
+    padding: 1rem;
+  }
+  
+  /* Make preview area scrollable */
+  .w-md-editor-show-live .w-md-editor-preview {
+    overflow-y: auto;
+    max-height: 100%;
+  }
+  
+   

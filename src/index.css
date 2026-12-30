@@ -1,0 +1,624 @@
+/* Загрузка шрифта Onest через Google Fonts с fallback */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* Альтернативная загрузка через globalfonts.pro (резервный вариант) */
+@import url('https://globalfonts.pro/font/onest');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Match the header scale used by the standalone Habits and Pomodoro apps. */
+.notes-standalone-header { zoom: 1.3888889; }
+
+/* Reserve space for common media to reduce layout shifts */
+img[width][height] {
+  height: auto;
+}
+
+/* Smooth rendering optimizations */
+video[preload="none"] {
+  content-visibility: auto;
+}
+
+/* Smooth fade-in animation for sequential loading */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* Improved skeleton loading animations */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-skeleton {
+  animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Onest с fallback на системные шрифты */
+    font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    zoom: 0.72;
+  }
+
+  /* Custom slider styles */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  body {
+    @apply bg-white text-gray-900 antialiased;
+  }
+
+
+  /* Исправление проблемы с пробелами в списках */
+  ul li {
+    white-space: normal;
+    word-spacing: normal;
+  }
+
+  .prose ul li {
+    white-space: normal;
+    word-spacing: normal;
+  }
+
+  /* Глобальные стили скроллбара для всей страницы */
+  html {
+    scrollbar-width: thin;
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: #f3f4f6;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 5px;
+    border: 2px solid #f3f4f6;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+
+  /* Темная тема для глобального скроллбара */
+  .dark html::-webkit-scrollbar-track {
+    background: rgb(17, 24, 39);
+  }
+
+  .dark html::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border: 2px solid rgb(17, 24, 39);
+  }
+
+  .dark html::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+  }
+
+  /* Кастомные стили скроллбара */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+    border: 1px solid #f3f4f6;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:active {
+    background: #6b7280;
+  }
+
+  /* Темная тема для скроллбара */
+  .dark .scrollbar-thin::-webkit-scrollbar-track {
+    background: rgb(17, 24, 39);
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border: 1px solid rgb(17, 24, 39);
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb:active {
+    background: #9ca3af;
+  }
+
+  /* Специальные стили для модальных окон */
+  .scrollbar-modal {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-modal::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-modal::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-modal::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5);
+    border-radius: 3px;
+  }
+
+  .scrollbar-modal::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.8);
+  }
+
+  /* Темная тема для модальных окон */
+  .dark .scrollbar-modal::-webkit-scrollbar-thumb {
+    background: rgba(107, 114, 128, 0.5);
+  }
+
+  .dark .scrollbar-modal::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.8);
+  }
+
+  /* Стили для модального окна AppScreenshots */
+  .modal-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh; /* Динамическая высота viewport для мобильных */
+  }
+
+  @media (max-width: 640px) {
+    .modal-container {
+      padding: 1rem;
+      align-items: flex-start;
+      padding-top: 2rem;
+    }
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-blue-300 to-white hover:from-blue-300 hover:via-blue-200 hover:to-white transition-all duration-300;
+}
+  
+  .gradient-border {
+    @apply relative;
+  }
+  
+  .gradient-border::after {
+  content: "";
+  @apply absolute inset-0 rounded-lg p-[1px] bg-gradient-to-r from-blue-500 via-purple-500 to-blue-400;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .feature-card {
+    @apply gradient-border bg-gray-700 bg-opacity-60 p-6 rounded-lg hover:bg-opacity-80 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-blue-500/10 backdrop-blur-sm;
+  }
+
+  .nav-link {
+  @apply text-gray-400 hover:text-white transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-blue-400 after:to-white hover:after:w-full after:transition-all after:duration-300;
+}
+
+  .btn-primary {
+  @apply bg-gradient-to-r from-blue-500 via-blue-300 to-white text-white px-8 py-4 rounded-lg hover:opacity-90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 flex items-center justify-center backdrop-blur-sm;
+}
+
+  .btn-secondary {
+    @apply gradient-border bg-black text-white rounded-lg hover:bg-gray-900 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 backdrop-blur-sm;
+  }
+
+  .stat-card {
+    @apply bg-gray-900/50 rounded-lg p-6 hover:bg-gray-900/60 transition-all duration-300 backdrop-blur-sm;
+  }
+
+  .chart-card {
+    @apply bg-gray-900/50 rounded-lg p-6 hover:bg-gray-900/60 transition-all duration-300 backdrop-blur-sm;
+  }
+
+  /* Стили для статей (prose) */
+  .prose {
+    @apply text-gray-300;
+  }
+
+  .prose h2 {
+    @apply text-2xl font-bold text-white mb-4 mt-8;
+  }
+
+  .prose h3 {
+    @apply text-xl font-semibold text-white mb-3 mt-6;
+  }
+
+  .prose p {
+    @apply text-gray-300 mb-4 leading-relaxed;
+  }
+
+  .prose ul {
+    @apply list-disc list-inside mb-4 space-y-2;
+  }
+
+  .prose li {
+    @apply text-gray-300;
+  }
+
+  .prose strong {
+    @apply text-white font-semibold;
+  }
+
+  .prose a {
+    @apply text-blue-400 hover:text-blue-300 underline;
+  }
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%);
+}
+
+.floating {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Разделители только для основных разделов */
+.prose section:not(:last-child) {
+  margin-bottom: 3rem;
+}
+
+/* Разделитель только между основными темами */
+.prose section.major-section {
+  border-bottom: 1px solid #374151;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Разные стили инфографики */
+
+/* 1. Статистическая инфографика (синяя) */
+.infographic-stats {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.infographic-stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #9333ea);
+}
+
+.infographic-stats h4 {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #3b82f6;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+/* 2. Прогресс-бар инфографика (зеленая) */
+.infographic-progress {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.infographic-progress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #22c55e, #10b981);
+}
+
+.infographic-progress h4 {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-item {
+  margin-bottom: 1rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  color: #e5e7eb;
+  font-size: 0.875rem;
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #10b981);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* 3. Таймлайн инфографика (оранжевая) */
+.infographic-timeline {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(245, 101, 101, 0.1) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.infographic-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f97316, #f56565);
+}
+
+.infographic-timeline h4 {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid #f97316;
+}
+
+.timeline-year {
+  font-weight: 700;
+  color: #f97316;
+  margin-right: 1rem;
+  min-width: 60px;
+}
+
+.timeline-text {
+  color: #e5e7eb;
+  font-size: 0.875rem;
+}
+
+/* Адаптивность для инфографики */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .infographic-stats,
+  .infographic-progress,
+  .infographic-timeline {
+    padding: 1rem;
+  }
+  
+  .timeline-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .timeline-year {
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Line clamp utilities для обрезки текста */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Скрытие кнопки поддержки при активной форме оценки */
+.article-rating-active ~ .support-button,
+.article-rating-active + .support-button,
+.article-rating-active ~ [class*="support"],
+.article-rating-active ~ [class*="telegram"],
+.article-rating-active ~ [class*="chat"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Скрытие кнопки поддержки по ID или классу */
+.article-rating-active ~ #support-button,
+.article-rating-active ~ .telegram-support,
+.article-rating-active ~ .chat-support {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Дополнительные стили для скрытия кнопки поддержки */
+.support-button.hidden {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Скрытие кнопки поддержки при активной форме оценки (глобально) */
+body:has(.article-rating-active) .support-button,
+.article-rating-active ~ .support-button {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Create actions share the Pomodoro focus button treatment. */
+.lifekpi-create-action {
+  background-color: #4169ff !important;
+  background-image: linear-gradient(to top right, transparent, rgb(255 255 255 / 30%)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+.lifekpi-create-action:hover:not(:disabled) { background-color: #1d4ed8 !important; }
+.lifekpi-create-action:disabled { opacity: .5; cursor: not-allowed; }
+
+.notes-danger-hover {
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.notes-danger-hover:hover {
+  background-color: #dc2626;
+  background-image: linear-gradient(to top right, transparent, rgb(255 255 255 / 30%));
+  color: #fff;
+  outline-color: transparent;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+}

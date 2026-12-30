@@ -1,0 +1,1 @@
+import {useState,useEffect} from "react";export function useDevice(){const [deviceType,setType]=useState(()=>innerWidth<640?"mobile":"desktop");useEffect(()=>{const f=()=>setType(innerWidth<640?"mobile":"desktop");window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f)},[]);return {deviceType}}
