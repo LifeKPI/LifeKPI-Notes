@@ -1024,9 +1024,9 @@ function Notes() {
 
     // Default categories
     switch (category) {
-      case 'Избранное': return '#875300';
-      case 'Архив': return '#7853A5';
-      case 'Общее': return '#006978';
+      case 'Избранное': return '#EAB308';
+      case 'Архив': return '#6366F1';
+      case 'Общее': return '#6B7280';
       case 'Планирование': return '#3B82F6'; // blue-500
       case 'Идеи': return '#F59E0B'; // orange-500
       case 'Работа': return '#10B981'; // green-500
@@ -1502,7 +1502,7 @@ function Notes() {
                                                 data-user-color="true"
                                                 data-color={getCategoryColor(category)}
                                               >
-                                                <div className={`pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white mix-blend-hard-light ${['Избранное', 'Архив', 'Общее'].includes(category) ? 'opacity-10' : 'opacity-30'}`}></div>
+                                                <div className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light"></div>
                                                 {React.createElement(getCategoryIconComponent(category), {
                                                   className: "w-4 h-4 text-white relative z-0"
                                                 })}

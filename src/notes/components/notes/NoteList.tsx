@@ -60,7 +60,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
       case 'Идеи': return '#F59E0B'; // orange-500
       case 'Работа': return '#10B981'; // green-500
       case 'Личное': return '#8B5CF6'; // purple-500
-      case 'Общее': return '#006978'; // teal
+      case 'Общее': return '#6B7280'; // gray-500
       default: return '#6B7280'; // gray-500
     }
   };
