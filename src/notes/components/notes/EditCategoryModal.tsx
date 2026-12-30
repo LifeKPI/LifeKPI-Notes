@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n';
 import React, { useState, useEffect } from 'react'
 import { ConfirmationModal } from '../ui/ConfirmationModal'
 import { X, Lightbulb, Calendar, Briefcase, User, Home, Target, FileText, Music, Camera, Coffee, Gamepad2, Send, ShoppingCart, Percent, Trash2 } from 'lucide-react'
@@ -49,6 +50,7 @@ const colors = [
 ]
 
 export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, onDeleteCategory, category, relatedNotesCount = 0, existingCategories = [] }: EditCategoryModalProps) {
+  const { t, language } = useLanguage();
   const [categoryName, setCategoryName] = useState('')
   const [selectedIcon, setSelectedIcon] = useState('lightbulb')
   const [selectedColor, setSelectedColor] = useState('#3B82F6')
@@ -176,14 +178,14 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
           isAnimating && !isClosing ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
         }`}>
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Редактировать категорию
+            {t("Редактировать категорию")}
           </h2>
           <div className="flex items-center space-x-2">
             {onDeleteCategory && (
               <button
                 onClick={handleDelete}
                 className="p-2 text-red-400 hover:text-red-600 dark:hover:text-red-300 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                title="Удалить категорию"
+                title={t("Удалить категорию")}
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -203,13 +205,13 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
           {/* Category Name */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Название категории
+              {t("Название категории")}
             </label>
             <input
               type="text"
               value={categoryName}
               onChange={(e) => handleNameChange(e.target.value)}
-              placeholder="Введите название..."
+              placeholder={t("Введите название...")}
               maxLength={20}
               className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:border-transparent dark:bg-gray-700 dark:text-white ${
                 validationError 
@@ -220,7 +222,7 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
             />
             <div className="flex justify-between items-center mt-1">
               <div className={`text-xs ${validationError ? 'text-red-500 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'}`}>
-                {validationError || `${categoryName.length}/20 символов`}
+                {validationError ? t(validationError) : `${categoryName.length}/20 ${language === 'en' ? 'characters' : 'символов'}`}
               </div>
             </div>
           </div>
@@ -228,7 +230,7 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
           {/* Icon Selection */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Выберите иконку
+              {t("Выберите иконку")}
             </label>
             <div className="grid grid-cols-7 gap-2 max-h-32 overflow-y-auto">
               {icons.map((icon) => {
@@ -255,7 +257,7 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
           {/* Color Selection */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Выберите цвет
+              {t("Выберите цвет")}
             </label>
             <div className="grid grid-cols-8 gap-2">
               {colors.map((color) => {
@@ -280,7 +282,7 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
           {/* Preview */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Предварительный просмотр
+              {t("Предварительный просмотр")}
             </label>
             <div className="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
               <div
@@ -292,7 +294,7 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
                 })}
               </div>
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                {categoryName || 'Название категории'}
+                {categoryName || t('Название категории')}
               </span>
             </div>
           </div>
@@ -304,7 +306,7 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
               onClick={handleClose}
               className="flex-1 px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
             >
-              Отмена
+              {t("Отмена")}
             </button>
             <button
               type="submit"
@@ -315,7 +317,7 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
                 opacity: (!categoryName.trim() || !!validationError) ? 0.5 : 1
               }}
             >
-              Сохранить изменения
+              {t("Сохранить изменения")}
             </button>
           </div>
         </form>
@@ -326,10 +328,10 @@ export default function EditCategoryModal({ isOpen, onClose, onUpdateCategory, o
         isOpen={showDeleteConfirmation}
         onClose={() => setShowDeleteConfirmation(false)}
         onConfirm={confirmDelete}
-        title="Удалить категорию?"
-        description={`Вы действительно хотите удалить категорию "${category?.name}"?${relatedNotesCount > 0 ? ` В этой категории ${relatedNotesCount} ${relatedNotesCount === 1 ? 'заметка' : relatedNotesCount < 5 ? 'заметки' : 'заметок'}. Все заметки будут перенесены в категорию "Общее".` : ''}`}
-        confirmText="Удалить"
-        cancelText="Отмена"
+        title={t("Удалить категорию?")}
+        description={language === 'en' ? `Delete category "${category?.name}"?${relatedNotesCount > 0 ? ` Its ${relatedNotesCount} ${relatedNotesCount === 1 ? 'note' : 'notes'} will be moved to General.` : ''}` : `Вы действительно хотите удалить категорию "${category?.name}"?${relatedNotesCount > 0 ? ` В этой категории ${relatedNotesCount} ${relatedNotesCount === 1 ? 'заметка' : relatedNotesCount < 5 ? 'заметки' : 'заметок'}. Все заметки будут перенесены в категорию "Общее".` : ''}`}
+        confirmText={t("Удалить")}
+        cancelText={t("Отмена")}
         confirmButtonStyle="danger"
       />
     </div>

@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n';
 import React from 'react';
 import { 
   formatFileSize, 
@@ -21,6 +22,7 @@ export default function NoteSizeIndicator({
   showProgressBar = false,
   className = '' 
 }: NoteSizeIndicatorProps) {
+  const { t, language } = useLanguage();
   const colorClass = getSizeIndicatorColor(sizeInBytes);
   const percentage = getNoteSizePercentage(sizeInBytes);
   const isExceeded = isNoteSizeExceeded(sizeInBytes);
@@ -30,7 +32,7 @@ export default function NoteSizeIndicator({
     <div className={`flex items-center space-x-2 ${className}`}>
       {/* Размер в байтах */}
       <span className={`text-xs font-mono ${colorClass}`}>
-        {formatFileSize(sizeInBytes)}
+        {formatFileSize(sizeInBytes, language)}
         {showPercentage && (
           <span className="ml-1">
             ({percentage.toFixed(1)}%)
@@ -59,12 +61,12 @@ export default function NoteSizeIndicator({
       {/* Предупреждения */}
       {isExceeded && (
         <span className="hidden sm:inline text-xs text-red-500 font-medium">
-          Превышен лимит!
+          {t("Превышен лимит!")}
         </span>
       )}
       {isNearLimit && !isExceeded && (
         <span className="hidden sm:inline text-xs text-yellow-500 font-medium">
-          Близко к лимиту
+          {t("Близко к лимиту")}
         </span>
       )}
     </div>

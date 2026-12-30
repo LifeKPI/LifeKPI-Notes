@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n';
 import React, { useState, useEffect } from 'react'
 import { ConfirmationModal } from '../ui/ConfirmationModal'
 import { X, Lightbulb, Calendar, Briefcase, User, Home, Target, FileText, Music, Camera, Coffee, Gamepad2, Send, ShoppingCart, Percent, Trash2, Palette } from 'lucide-react'
@@ -48,6 +49,7 @@ const colors = [
 ]
 
 export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory, onDeleteCategory, editingCategory, existingCategories = [] }: CreateCategoryModalProps) {
+  const { t, language } = useLanguage();
   const { deviceType } = useDevice()
   const isMobile = deviceType === 'mobile'
   const [categoryName, setCategoryName] = useState('')
@@ -237,7 +239,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
       >
         <div className={`flex flex-col space-y-3 ${isMobile ? 'p-5' : 'p-4'} text-center sm:text-left`}>
           <h2 className={`${isMobile ? 'text-base' : 'text-sm'} font-medium tracking-[0.01625rem] text-gray-900 dark:text-white`}>
-            {editingCategory ? 'Редактировать категорию' : 'Создать новую категорию'}
+            {editingCategory ? t("Редактировать категорию") : t("Создать новую категорию")}
           </h2>
         </div>
 
@@ -245,13 +247,13 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
           {/* Category Name */}
           <div>
             <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Название категории
+              {t("Название категории")}
             </label>
             <input
               type="text"
               value={categoryName}
               onChange={(e) => handleNameChange(e.target.value)}
-              placeholder="Введите название..."
+              placeholder={t("Введите название...")}
               maxLength={20}
               className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:border-transparent dark:bg-gray-700 dark:text-white ${
                 validationError 
@@ -262,7 +264,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
             />
             <div className="flex justify-between items-center mt-1">
               <div className={`text-xs ${validationError ? 'text-red-500 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'}`}>
-                {validationError || `${categoryName.length}/20 символов`}
+                {validationError ? t(validationError) : `${categoryName.length}/20 ${language === 'en' ? 'characters' : 'символов'}`}
               </div>
             </div>
           </div>
@@ -270,7 +272,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
           {/* Icon Selection */}
           <div>
             <label className={`block ${isMobile ? 'text-sm' : 'text-xs'} font-medium text-gray-700 dark:text-gray-300 mb-2`}>
-              Выберите иконку
+              {t("Выберите иконку")}
             </label>
             <div className={`grid ${isMobile ? 'grid-cols-7 gap-3' : 'grid-cols-7 gap-2'} max-h-32 overflow-y-auto`}>
               {icons.map((icon) => {
@@ -307,7 +309,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
           {/* Color Selection */}
           <div>
             <label className={`block ${isMobile ? 'text-sm' : 'text-xs'} font-medium text-gray-700 dark:text-gray-300 mb-2`}>
-              Выберите цвет
+              {t("Выберите цвет")}
             </label>
             <div className={`grid grid-cols-8 ${isMobile ? 'gap-3' : 'gap-2'}`}>
               {colors.map((color) => {
@@ -337,7 +339,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
                 className={`${isMobile ? 'w-10 h-10' : 'w-8 h-8'} rounded-full border-2 border-dashed border-blue-500 hover:border-blue-600 dark:border-blue-400 dark:hover:border-blue-300 transition-all flex items-center justify-center ${
                   !colors.includes(selectedColor) ? 'ring-2 ring-blue-200 dark:ring-blue-800' : ''
                 }`}
-                title="Кастомный цвет"
+                title={t("Кастомный цвет")}
               >
                 <Palette className={`${isMobile ? 'w-5 h-5' : 'w-4 h-4'} text-blue-500 dark:text-blue-400`} />
               </button>
@@ -347,7 +349,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
           {/* Preview */}
           <div>
             <label className={`block ${isMobile ? 'text-sm' : 'text-xs'} font-medium text-gray-700 dark:text-gray-300 mb-2`}>
-              Предварительный просмотр
+              {t("Предварительный просмотр")}
             </label>
             <div className={`flex items-center space-x-2 ${isMobile ? 'p-4' : 'p-3'} bg-gray-50 dark:bg-gray-700 rounded-lg`}>
               <div
@@ -360,7 +362,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
                 })}
               </div>
               <span className={`${isMobile ? 'text-sm' : 'text-xs'} font-medium text-gray-700 dark:text-gray-300`}>
-                {categoryName || 'Название категории'}
+                {categoryName || t('Название категории')}
               </span>
             </div>
           </div>
@@ -379,7 +381,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
               }`}
             >
               <div className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light"></div>
-              <span className="relative z-10">Удалить</span>
+              <span className="relative z-10">{t("Удалить")}</span>
             </button>
           )}
           <button
@@ -391,7 +393,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
                 : 'min-h-8 p-2 text-sm h-8 px-[0.625rem] mt-2 sm:mt-0'
             }`}
             >
-              Отмена
+              {t("Отмена")}
             </button>
             <button
               type="submit"
@@ -409,7 +411,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
           >
             <div className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light"></div>
             <span className="relative z-10">
-              {editingCategory ? 'Сохранить изменения' : 'Создать категорию'}
+              {editingCategory ? t("Сохранить изменения") : t("Создать категорию")}
             </span>
             </button>
           </div>
@@ -420,10 +422,10 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
         isOpen={showDeleteConfirmation}
         onClose={() => setShowDeleteConfirmation(false)}
         onConfirm={confirmDelete}
-        title="Удалить категорию?"
-        description={`Вы действительно хотите удалить категорию "${editingCategory?.name}"? Все заметки этой категории будут перенесены в категорию "Общее".`}
-        confirmText="Удалить"
-        cancelText="Отмена"
+        title={t("Удалить категорию?")}
+        description={language === 'en' ? `Delete category "${editingCategory?.name}"? Its notes will be moved to General.` : `Вы действительно хотите удалить категорию "${editingCategory?.name}"? Все заметки этой категории будут перенесены в категорию "Общее".`}
+        confirmText={t("Удалить")}
+        cancelText={t("Отмена")}
         confirmButtonStyle="danger"
       />
 
@@ -451,14 +453,14 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
           >
             <div className={`flex flex-col space-y-3 ${isMobile ? 'p-5' : 'p-4'} text-center sm:text-left`}>
               <h3 className={`${isMobile ? 'text-base' : 'text-sm'} font-medium tracking-[0.01625rem] text-gray-900 dark:text-white`}>
-                Выберите цвет
+                {t("Выберите цвет")}
               </h3>
             
             <div className="space-y-4">
               {/* HTML5 Color Picker */}
               <div>
                   <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Выберите цвет
+                  {t("Выберите цвет")}
                 </label>
                 <div className="flex items-center space-x-3">
                   <div className="relative">
@@ -491,7 +493,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
               {/* Предварительный просмотр */}
               <div>
                   <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Предварительный просмотр
+                  {t("Предварительный просмотр")}
                 </label>
                 <div className="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
                   <div
@@ -504,7 +506,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
                     })}
                   </div>
                     <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
-                    {categoryName || 'Название категории'}
+                    {categoryName || t('Название категории')}
                   </span>
                   </div>
                 </div>
@@ -521,7 +523,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
                 }`}
                 type="button"
               >
-                Отмена
+                {t("Отмена")}
               </button>
               <button
                 onClick={() => handleCustomColorSelect(customColor)}
@@ -534,7 +536,7 @@ export default function CreateCategoryModal({ isOpen, onClose, onCreateCategory,
               >
                 <div className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light"></div>
                 <span className="relative z-10">
-                Выбрать
+                {t("Выбрать")}
                 </span>
               </button>
             </div>

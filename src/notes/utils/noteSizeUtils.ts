@@ -38,11 +38,11 @@ export function calculateNoteSizeInBytes(note: {
 /**
  * Форматирует размер в человекочитаемый формат
  */
-export function formatFileSize(bytes: number): string {
-  if (bytes === 0) return '0 Б';
+export function formatFileSize(bytes: number, language: 'ru' | 'en' = 'ru'): string {
+  if (bytes === 0) return language === 'en' ? '0 B' : '0 Б';
   
   const k = 1024;
-  const sizes = ['Б', 'КБ', 'МБ'];
+  const sizes = language === 'en' ? ['B', 'KB', 'MB'] : ['Б', 'КБ', 'МБ'];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   
   const size = bytes / Math.pow(k, i);

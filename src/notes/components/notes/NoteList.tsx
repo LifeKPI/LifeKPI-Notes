@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n';
 import React, { useState, useRef, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
@@ -29,6 +30,7 @@ type NoteListProps = {
 }
 
 function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNote, onToggleFavorite, onEditNote, onArchiveNote, onUnarchiveNote, onDuplicateNote, isTrash = false, isArchive = false, hideEmptyState = false, viewMode = 'grid' }: NoteListProps) {
+  const { t, language } = useLanguage();
   const [activeMenu, setActiveMenu] = useState<string | null>(null)
   const [menuPosition, setMenuPosition] = useState<{ top: number; left: number; openUpward: boolean } | null>(null)
   const buttonRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({})
@@ -115,7 +117,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
   if (notes.length === 0 && !hideEmptyState) {
     return (
       <div className="p-6 text-center text-gray-500 dark:text-gray-400 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
-        {isTrash ? "Корзина пуста" : "Нет заметок"}
+        {isTrash ? t("Корзина пуста") : t("Нет заметок")}
       </div>
     )
   }
@@ -137,7 +139,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
             className={`p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
               note.pinned ? 'text-yellow-500' : 'text-gray-400 hover:text-yellow-500'
             }`}
-            title={note.pinned ? "Открепить" : "Закрепить"}
+            title={note.pinned ? t("Открепить") : t("Закрепить")}
           >
             <Star className={`w-4 h-4 ${note.pinned ? 'fill-current' : ''}`} />
           </button>
@@ -157,7 +159,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                 }
               }}
               className="p-1.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-              title="Еще"
+              title={t("Еще")}
             >
               <MoreHorizontal className="w-4 h-4" />
             </button>
@@ -178,7 +180,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                   className={`w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 ${menuPosition.openUpward ? 'rounded-b-lg' : 'rounded-t-lg'}`}
                 >
                   <Edit className="w-4 h-4" />
-                  Редактировать
+                  {t("Редактировать")}
                 </button>
                 {!isTrash && !note.archived && onDuplicateNote && (
                   <button
@@ -191,7 +193,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                     className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                   >
                     <Copy className="w-4 h-4" />
-                    Дублировать
+                    {t("Дублировать")}
                   </button>
                 )}
                 {!isTrash && !note.archived && onArchiveNote && (
@@ -205,7 +207,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                     className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                   >
                     <Archive className="w-4 h-4 text-gray-500 flex-shrink-0" />
-                    Архивировать
+                    {t("Архивировать")}
                   </button>
                 )}
                 {isArchive && onUnarchiveNote && (
@@ -219,7 +221,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                     className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                   >
                     <ArchiveRestore className="w-4 h-4 text-gray-500 flex-shrink-0" />
-                    Извлечь из архива
+                    {t("Извлечь из архива")}
                   </button>
                 )}
                 <button
@@ -232,7 +234,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                   className={`w-full px-3 py-2 text-left text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 ${menuPosition.openUpward ? 'rounded-t-lg' : 'rounded-b-lg'}`}
                 >
                   {isTrash ? <X className="w-4 h-4" /> : <Trash2 className="w-4 h-4" />}
-                  {isTrash ? 'Удалить навсегда' : 'Удалить'}
+                  {isTrash ? t("Удалить навсегда") : t("Удалить")}
                 </button>
               </div>,
               document.body
@@ -248,7 +250,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
               onRestoreNote(note.id)
             }}
             className="p-1 sm:p-1.5 text-gray-400 hover:text-green-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            title="Восстановить"
+            title={t("Восстановить")}
           >
             <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
@@ -258,7 +260,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
               onDeleteNote(note.id)
             }}
             className="p-1 sm:p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            title={isTrash ? "Удалить навсегда" : "Удалить"}
+            title={isTrash ? t("Удалить навсегда") : t("Удалить")}
           >
             {isTrash ? <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           </button>
@@ -282,7 +284,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
           color: color,
         }}
       >
-        {settings.privacyMode && settings.hideNotes && isUserCategory(category) ? maskText(category) : category}
+        {settings.privacyMode && settings.hideNotes && isUserCategory(category) ? maskText(category) : t(category)}
       </span>
     );
   };
@@ -301,7 +303,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
             className={`p-1 sm:p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
               note.pinned ? 'text-yellow-500' : 'text-gray-400 hover:text-yellow-500'
             }`}
-            title={note.pinned ? "Открепить" : "Закрепить"}
+            title={note.pinned ? t("Открепить") : t("Закрепить")}
           >
             <Star className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${note.pinned ? 'fill-current' : ''}`} />
           </button>
@@ -321,7 +323,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                 }
               }}
               className="p-1 sm:p-1.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-              title="Еще"
+              title={t("Еще")}
             >
               <MoreHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
@@ -342,7 +344,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                   className={`w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 ${menuPosition.openUpward ? 'rounded-b-lg' : 'rounded-t-lg'}`}
                 >
                   <Edit className="w-4 h-4" />
-                  Редактировать
+                  {t("Редактировать")}
                 </button>
                 {!isTrash && !note.archived && onDuplicateNote && (
                   <button
@@ -355,7 +357,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                     className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                   >
                     <Copy className="w-4 h-4" />
-                    Дублировать
+                    {t("Дублировать")}
                   </button>
                 )}
                 {!isTrash && !note.archived && onArchiveNote && (
@@ -369,7 +371,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                     className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                   >
                     <Archive className="w-4 h-4 text-gray-500 flex-shrink-0" />
-                    Архивировать
+                    {t("Архивировать")}
                   </button>
                 )}
                 {isArchive && onUnarchiveNote && (
@@ -383,7 +385,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                     className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                   >
                     <ArchiveRestore className="w-4 h-4 text-gray-500 flex-shrink-0" />
-                    Извлечь из архива
+                    {t("Извлечь из архива")}
                   </button>
                 )}
                 <button
@@ -396,7 +398,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                   className={`w-full px-3 py-2 text-left text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 ${menuPosition.openUpward ? 'rounded-t-lg' : 'rounded-b-lg'}`}
                 >
                   {isTrash ? <X className="w-4 h-4" /> : <Trash2 className="w-4 h-4" />}
-                  {isTrash ? 'Удалить навсегда' : 'Удалить'}
+                  {isTrash ? t("Удалить навсегда") : t("Удалить")}
                 </button>
               </div>,
               document.body
@@ -412,7 +414,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
               onRestoreNote(note.id)
             }}
             className="p-1 sm:p-1.5 text-gray-400 hover:text-green-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            title="Восстановить"
+            title={t("Восстановить")}
           >
             <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
@@ -422,7 +424,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
               onDeleteNote(note.id)
             }}
             className="p-1 sm:p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            title={isTrash ? "Удалить навсегда" : "Удалить"}
+            title={isTrash ? t("Удалить навсегда") : t("Удалить")}
           >
             {isTrash ? <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           </button>
@@ -454,7 +456,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                   WebkitLineClamp: 1,
                   WebkitBoxOrient: 'vertical'
                 }}>
-                  {settings.privacyMode && settings.hideNotes ? maskText(note.title) : (isTitleEmpty(note.title) ? 'Без названия' : note.title)}
+                  {settings.privacyMode && settings.hideNotes ? maskText(note.title) : (isTitleEmpty(note.title) ? t("Без названия") : note.title)}
                 </h3>
                 {note.description && (
                   <p className="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 mb-1.5 sm:mb-2 overflow-hidden" style={{
@@ -483,11 +485,11 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                 {/* Date and size move with the expanding action area. */}
                 <div className="flex flex-col items-end gap-0.5 sm:gap-1">
                   <span className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    {settings.privacyMode && settings.hideNotes ? maskText(new Date(note.updatedAt).toLocaleDateString('ru-RU', {
+                    {settings.privacyMode && settings.hideNotes ? maskText(new Date(note.updatedAt).toLocaleDateString(language === 'en' ? 'en-US' : 'ru-RU', {
                       day: '2-digit',
                       month: '2-digit',
                       year: 'numeric'
-                    })) : new Date(note.updatedAt).toLocaleDateString('ru-RU', {
+                    })) : new Date(note.updatedAt).toLocaleDateString(language === 'en' ? 'en-US' : 'ru-RU', {
                       day: '2-digit',
                       month: '2-digit',
                       year: 'numeric'
@@ -525,7 +527,7 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical'
             }}>
-              {settings.privacyMode && settings.hideNotes ? maskText(note.title) : (isTitleEmpty(note.title) ? 'Без названия' : note.title)}
+              {settings.privacyMode && settings.hideNotes ? maskText(note.title) : (isTitleEmpty(note.title) ? t("Без названия") : note.title)}
             </h3>
           </div>
           
@@ -562,11 +564,11 @@ function NoteList({ notes, selectedNote, onSelectNote, onDeleteNote, onRestoreNo
                 className="text-[9px] sm:text-[10px]"
               />
               <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                {settings.privacyMode && settings.hideNotes ? maskText(new Date(note.updatedAt).toLocaleDateString('ru-RU', {
+                {settings.privacyMode && settings.hideNotes ? maskText(new Date(note.updatedAt).toLocaleDateString(language === 'en' ? 'en-US' : 'ru-RU', {
                   day: '2-digit',
                   month: '2-digit',
                   year: 'numeric'
-                })) : new Date(note.updatedAt).toLocaleDateString('ru-RU', {
+                })) : new Date(note.updatedAt).toLocaleDateString(language === 'en' ? 'en-US' : 'ru-RU', {
                   day: '2-digit',
                   month: '2-digit',
                   year: 'numeric'

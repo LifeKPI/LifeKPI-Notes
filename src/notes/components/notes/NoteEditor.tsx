@@ -1,8 +1,9 @@
+import { useLanguage } from '../../i18n';
 "use client"
 
 import type React from "react"
 import { useState, useEffect, useRef } from "react"
-import { X, Save, Plus, Bold, Italic, Underline, List, ListOrdered, Link, Code, Image, Quote, Table, AlertTriangle, FileText, Eye, EyeOff, Highlighter, Undo2, Redo2, Palette, Maximize, Minimize } from 'lucide-react'
+import { X, Plus, Bold, Italic, Underline, List, ListOrdered, Link, Code, Image, Quote, Table, AlertTriangle, FileText, Eye, EyeOff, Highlighter, Undo2, Redo2, Palette, Maximize, Minimize } from 'lucide-react'
 import MDEditor from "../../vendor/md-editor.js"
 import type { Note } from "../../types/notes"
 import NoteSizeIndicator from './NoteSizeIndicator'
@@ -27,6 +28,7 @@ type NoteEditorProps = {
 }
 
 function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMode = "view", defaultCategory, availableCategories }: NoteEditorProps) {
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({
     title: note?.title || "",
     description: note?.description || "",
@@ -119,7 +121,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
 
   const editorConfig = {
     textareaProps: {
-      placeholder: "Начните писать заметку...",
+      placeholder: t("Начните писать заметку..."),
       style: { fontSize: "inherit" }
     },
     previewOptions: {
@@ -347,7 +349,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
 
     // Проверяем размер перед сохранением
     if (isNoteSizeExceeded(noteSizeBytes)) {
-      alert('Заметка превышает максимальный размер. Пожалуйста, сократите содержимое.');
+      alert(t('Заметка превышает максимальный размер. Пожалуйста, сократите содержимое.'));
       return;
     }
 
@@ -360,7 +362,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
       setTimeout(() => onClose(), 200);
     } catch {
       setIsClosing(false);
-      alert('Не удалось сохранить заметку. Проверьте доступное место в браузере и повторите попытку.');
+      alert(t('Не удалось сохранить заметку. Проверьте доступное место в браузере и повторите попытку.'));
     } finally {
       setTimeout(() => {
         setIsSaving(false);
@@ -581,7 +583,9 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
   const formatCodeBlock = () => insertFormatting('\n```\n', '\n```\n')
   const formatImage = () => insertFormatting('![', '](image-url)')
   const formatQuote = () => insertFormatting('\n> ')
-  const formatTable = () => insertFormatting('\n| Заголовок 1 | Заголовок 2 |\n|-------------|-------------|\n| Ячейка 1    | Ячейка 2    |\n')
+  const formatTable = () => insertFormatting(language === 'en'
+    ? '\n| Heading 1 | Heading 2 |\n|-----------|-----------|\n| Cell 1    | Cell 2    |\n'
+    : '\n| Заголовок 1 | Заголовок 2 |\n|-------------|-------------|\n| Ячейка 1    | Ячейка 2    |\n')
   const formatHorizontalRule = () => insertFormatting('\n---\n')
 
 
@@ -858,7 +862,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
             <div className="flex items-center gap-3 flex-1 min-w-0 relative">
               {isPreviewMode ? (
                 <h1 className="flex-1 min-w-0 text-base sm:text-lg md:text-xl font-semibold text-gray-900 dark:text-white truncate">
-                  {isTitleEmpty(formData.title) ? 'Без названия' : formData.title}
+                  {isTitleEmpty(formData.title) ? t("Без названия") : formData.title}
                 </h1>
               ) : (
                 <>
@@ -866,11 +870,11 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                     type="text"
                     value={formData.title}
                     onChange={handleTitleChange}
-                    placeholder="Введите название"
+                    placeholder={t("Введите название")}
                     maxLength={50}
                     className="flex-1 min-w-0 text-base sm:text-lg md:text-xl font-semibold bg-transparent border-0 focus:outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
                   />
-                  {titleError && <p className="text-red-500 text-xs sm:text-sm absolute top-full left-0 mt-1 z-10 bg-white dark:bg-gray-800 px-2 py-1 rounded shadow">{titleError}</p>}
+                  {titleError && <p className="text-red-500 text-xs sm:text-sm absolute top-full left-0 mt-1 z-10 bg-white dark:bg-gray-800 px-2 py-1 rounded shadow">{t(titleError)}</p>}
                 </>
               )}
               <div className="flex items-center space-x-2 flex-shrink-0">
@@ -881,7 +885,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                     ? 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400' 
                     : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
-                title={isPreviewMode ? "Вернуться к редактированию" : "Предпросмотр заметки"}
+                title={isPreviewMode ? t("Вернуться к редактированию") : t("Предпросмотр заметки")}
               >
                 {isPreviewMode ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -892,7 +896,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                     ? 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400' 
                     : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
-                title={isFullscreenMode ? "Выйти из полноэкранного режима" : "Полноэкранный режим"}
+                title={isFullscreenMode ? t("Выйти из полноэкранного режима") : t("Полноэкранный режим")}
               >
                 {isFullscreenMode ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
               </button>
@@ -906,7 +910,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                 type="text"
                 value={formData.description || ""}
                 onChange={handleDescriptionChange}
-                placeholder="Краткое описание (необязательно)"
+                placeholder={t("Краткое описание (необязательно)")}
                 maxLength={80}
                 className="w-full px-0 py-1 text-sm bg-transparent border-0 focus:outline-none text-gray-600 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500"
               />
@@ -966,7 +970,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                   </div>
                   <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap self-start sm:self-auto">
                     {note ? (
-                      new Date(note.updatedAt).toLocaleDateString('ru-RU', {
+                      new Date(note.updatedAt).toLocaleDateString(language === 'en' ? 'en-US' : 'ru-RU', {
                         day: '2-digit',
                         month: '2-digit',
                         year: 'numeric',
@@ -974,7 +978,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                         minute: '2-digit'
                       })
                     ) : (
-                      'Новая заметка'
+                      t("Новая заметка")
                     )}
                   </span>
                 </div>
@@ -992,11 +996,11 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
               type="text"
               value={formData.title}
               onChange={handleTitleChange}
-              placeholder="Заголовок заметки"
+              placeholder={t("Заголовок заметки")}
               maxLength={50}
               className="w-full px-0 py-1.5 sm:py-2 text-base sm:text-lg md:text-xl font-semibold bg-transparent border-0 border-b border-gray-200 dark:border-gray-600 focus:outline-none focus:border-blue-500 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
             />
-            {titleError && <p className="text-red-500 text-xs sm:text-sm mt-1">{titleError}</p>}
+            {titleError && <p className="text-red-500 text-xs sm:text-sm mt-1">{t(titleError)}</p>}
           </div>
 
           {/* Description - скрыто */}
@@ -1005,7 +1009,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
               type="text"
               value={formData.description || ""}
               onChange={handleDescriptionChange}
-              placeholder="Краткое описание заметки"
+              placeholder={t("Краткое описание заметки")}
               maxLength={80}
               className="w-full px-0 py-1.5 sm:py-2 text-xs sm:text-sm bg-transparent border-0 border-b border-gray-200 dark:border-gray-600 focus:outline-none focus:border-blue-500 text-gray-600 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500"
             />
@@ -1038,7 +1042,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                       ? 'opacity-50 cursor-not-allowed' 
                       : 'hover:bg-gray-200 dark:hover:bg-gray-600'
                   }`} 
-                  title="Отменить (Ctrl+Z)"
+                  title={t("Отменить (Ctrl+Z)")}
                 >
                   <Undo2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
@@ -1051,23 +1055,23 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                       ? 'opacity-50 cursor-not-allowed' 
                       : 'hover:bg-gray-200 dark:hover:bg-gray-600'
                   }`} 
-                  title="Повторить (Ctrl+Y)"
+                  title={t("Повторить (Ctrl+Y)")}
                 >
                   <Redo2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
                 
                 <div className="w-px h-5 sm:h-6 bg-gray-300 dark:bg-gray-500 mx-0.5 sm:mx-1"></div>
                 
-                <button type="button" onClick={formatBold} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title="Жирный">
+                <button type="button" onClick={formatBold} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title={t("Жирный")}>
                   <Bold className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
-                <button type="button" onClick={formatItalic} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title="Курсив">
+                <button type="button" onClick={formatItalic} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title={t("Курсив")}>
                   <Italic className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
-                <button type="button" onClick={formatUnderline} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title="Подчеркивание">
+                <button type="button" onClick={formatUnderline} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title={t("Подчеркивание")}>
                   <Underline className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
-                <button type="button" onClick={formatHighlight} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title="Выделение">
+                <button type="button" onClick={formatHighlight} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-0.5 sm:mr-1" title={t("Выделение")}>
                   <Highlighter className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
               {/* Выбор цвета текста: кнопка A с цветной линией и меню */}
@@ -1095,7 +1099,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                     setPendingCustomColor(null)
                     setShowColorPicker(true)
                   }
-                }} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 flex items-center" title="Цвет текста">
+                }} className="p-1 sm:p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 flex items-center" title={t("Цвет текста")}>
                   <span className="relative inline-block leading-none text-xs sm:text-sm font-semibold" style={{ lineHeight: 1 }}>
                     A
                     <span className="absolute left-0 right-0 -bottom-[3px] h-[2px]" style={{ backgroundColor: lastTextColor }} />
@@ -1105,7 +1109,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                 {/* Десктопная палитра */}
                 {showColorPicker && (
                   <div className="hidden md:block absolute z-50 top-full mt-1 p-2 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 w-56 right-0">
-                       <div className="text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">Цвет текста</div>
+                       <div className="text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">{t("Цвет текста")}</div>
                        <div className="grid grid-cols-8 gap-1">
                          {[
                            '#000000','#666666','#999999','#cccccc','#ffffff','#ff0000','#ff6b00','#ffd400',
@@ -1128,58 +1132,58 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                    </div>
                 )}
               </div>
-                <button type="button" onClick={formatStrikethrough} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Зачеркивание">
+                <button type="button" onClick={formatStrikethrough} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Зачеркивание")}>
                   <span className="text-sm font-bold">S</span>
                 </button>
                 
                 <div className="w-px h-6 bg-gray-300 dark:bg-gray-500 mx-1"></div>
                 
-                <button type="button" onClick={formatH1} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Заголовок 1">
+                <button type="button" onClick={formatH1} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Заголовок 1")}>
                   <span className="text-sm font-bold">H1</span>
                 </button>
-                <button type="button" onClick={formatH2} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Заголовок 2">
+                <button type="button" onClick={formatH2} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Заголовок 2")}>
                   <span className="text-sm font-bold">H2</span>
                 </button>
-                <button type="button" onClick={formatH3} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Заголовок 3">
+                <button type="button" onClick={formatH3} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Заголовок 3")}>
                   <span className="text-sm font-bold">H3</span>
                   </button>
                 
                 <div className="w-px h-6 bg-gray-300 dark:bg-gray-500 mx-1"></div>
                 
-                <button type="button" onClick={formatBulletList} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Маркированный список">
+                <button type="button" onClick={formatBulletList} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Маркированный список")}>
                   <List className="w-4 h-4" />
                 </button>
-                <button type="button" onClick={formatNumberedList} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Нумерованный список">
+                <button type="button" onClick={formatNumberedList} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Нумерованный список")}>
                   <ListOrdered className="w-4 h-4" />
                 </button>
-                <button type="button" onClick={formatCheckList} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Чек-лист">
+                <button type="button" onClick={formatCheckList} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Чек-лист")}>
                   <span className="text-sm">☑</span>
                 </button>
 
                 <div className="w-px h-6 bg-gray-300 dark:bg-gray-500 mx-1"></div>
                 
-                <button type="button" onClick={formatLink} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Ссылка">
+                <button type="button" onClick={formatLink} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Ссылка")}>
                   <Link className="w-4 h-4" />
                 </button>
-                <button type="button" onClick={formatImage} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Изображение">
+                <button type="button" onClick={formatImage} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Изображение")}>
                   <Image className="w-4 h-4" />
                   </button>
                 
                 <div className="w-px h-6 bg-gray-300 dark:bg-gray-500 ml-1"></div>
                 
-                <button type="button" onClick={formatCode} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Код">
+                <button type="button" onClick={formatCode} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Код")}>
                   <Code className="w-4 h-4" />
                 </button>
-                <button type="button" onClick={formatCodeBlock} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Блок кода">
+                <button type="button" onClick={formatCodeBlock} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Блок кода")}>
                   <span className="text-sm">{`{}`}</span>
                 </button>
-                <button type="button" onClick={formatQuote} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Цитата">
+                <button type="button" onClick={formatQuote} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Цитата")}>
                   <Quote className="w-4 h-4" />
                 </button>
-                <button type="button" onClick={formatTable} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title="Таблица">
+                <button type="button" onClick={formatTable} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-1" title={t("Таблица")}>
                   <Table className="w-4 h-4" />
                 </button>
-                <button type="button" onClick={formatHorizontalRule} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-4" title="Горизонтальная линия">
+                <button type="button" onClick={formatHorizontalRule} className="p-1.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-gray-700 dark:text-gray-300 mr-4" title={t("Горизонтальная линия")}>
                   <span className="text-sm">—</span>
                 </button>
               </div>
@@ -1228,10 +1232,10 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                     </div>
                     <div className="text-center">
                       <h3 className="text-lg font-medium text-blue-900 dark:text-blue-100 mb-2">
-                        Перетащите файл сюда
+                        {t("Перетащите файл сюда")}
                       </h3>
                       <p className="text-sm text-blue-700 dark:text-blue-200">
-                        Поддерживаются файлы .md
+                        {t("Поддерживаются файлы .md")}
                       </p>
                     </div>
                   </div>
@@ -1244,7 +1248,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                 onChange={(e) => handleContentChange(e.target.value)}
                 onKeyDown={handleContentKeyDown}
                 onClick={handleTextareaClick}
-                placeholder="Начните писать заметку..."
+                placeholder={t("Начните писать заметку...")}
                 className={`w-full ${isFullscreenMode ? 'min-h-[70vh] h-[70vh] md:min-h-[75vh] md:h-[75vh]' : 'h-64 sm:h-80 min-h-[16rem] sm:min-h-[20rem] max-h-[40rem] sm:max-h-[50rem]'} p-3 sm:p-4 bg-white dark:bg-gray-800 border-0 resize-y focus:outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 font-mono text-xs sm:text-sm leading-relaxed`}
               />
               {colorInfo.visible && (
@@ -1258,7 +1262,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
               )}
               {dragError && (
                 <div className="absolute top-2 right-2 bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-2 py-1 rounded text-xs font-medium">
-                  {dragError}
+                  {t(dragError)}
           </div>
               )}
             </div>
@@ -1271,7 +1275,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
             {/* Category */}
             <div>
               <label className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-1.5">
-                Категория
+                {t("Категория")}
               </label>
                 <select
                   value={formData.category}
@@ -1282,15 +1286,15 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                     availableCategories
                       .filter(cat => cat !== 'Все категории') // Исключаем "Все категории"
                       .map(category => (
-                        <option key={category} value={category}>{category}</option>
+                        <option key={category} value={category}>{t(category)}</option>
                       ))
                   ) : (
                     <>
-                      <option>Общее</option>
-                      <option>Планирование</option>
-                      <option>Идеи</option>
-                      <option>Работа</option>
-                      <option>Личное</option>
+                      <option value="Общее">{t('Общее')}</option>
+                      <option value="Планирование">{t('Планирование')}</option>
+                      <option value="Идеи">{t('Идеи')}</option>
+                      <option value="Работа">{t('Работа')}</option>
+                      <option value="Личное">{t('Личное')}</option>
                     </>
                   )}
                 </select>
@@ -1299,14 +1303,14 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
             {/* Tags */}
             <div>
               <label className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-1.5">
-                Теги
+                {t("Теги")}
               </label>
               <div className="flex gap-1.5 sm:gap-2">
                 <input
                   type="text"
                   value={formData.newTag}
                   onChange={(e) => setFormData({ ...formData, newTag: e.target.value })}
-                  placeholder="Добавить тег"
+                  placeholder={t("Добавить тег")}
                   className="flex-1 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   onKeyPress={(e) => e.key === "Enter" && addTag()}
                 />
@@ -1367,9 +1371,9 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                 <button
                   type="button"
                 onClick={handleCloseAttempt}
-                className="inline-flex min-h-10 items-center px-3 py-1 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-sm"
+                className="notes-danger-hover inline-flex min-h-10 items-center px-3 py-1 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm"
                 >
-                  Отмена
+                  {t("Отмена")}
                 </button>
                 <button
                 type="submit"
@@ -1383,12 +1387,11 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                 {isSaving ? (
                   <>
                     <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 mr-1.5 sm:mr-2 border-2 border-white border-t-transparent rounded-full animate-spin relative z-10"></div>
-                    <span className="relative z-10">Сохранение...</span>
+                    <span className="relative z-10">{t("Сохранение...")}</span>
                   </>
                 ) : (
                   <>
-                    <Save className="w-2.5 h-2.5 sm:w-3 sm:h-3 mr-1.5 sm:mr-2 relative z-10" />
-                    <span className="relative z-10">Сохранить</span>
+                    <span className="relative z-10">{t("Сохранить")}</span>
                   </>
                 )}
                 </button>
@@ -1406,7 +1409,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
         }}>
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-4 m-4 max-w-sm w-full" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Цвет текста</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t("Цвет текста")}</h3>
               <button 
                 onClick={() => {
                   console.log('Mobile color picker X button clicked, selection was:', savedColorSelectionRef.current);
@@ -1473,10 +1476,10 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
           >
             <div className="flex flex-col space-y-3 p-4 text-center sm:text-left">
               <h2 className="text-sm font-medium tracking-[0.01625rem] text-gray-900 dark:text-white">
-                Закрыть форму?
+                {t("Закрыть форму?")}
               </h2>
               <p className="text-xs leading-5 tracking-[0.00875rem] text-gray-600 dark:text-gray-400 max-w-72">
-                Все несохраненные данные будут потеряны
+                {t("Все несохраненные данные будут потеряны")}
               </p>
             </div>
             <div className="border-t border-gray-200 dark:border-gray-700 flex flex-col-reverse p-4 pt-4 sm:flex-row sm:justify-end sm:space-x-4">
@@ -1485,7 +1488,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                 className="relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-lg font-semibold transition-colors disabled:pointer-events-none bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 shadow-sm outline-[0.5px] -outline-offset-1 outline-gray-300 dark:outline-gray-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 min-h-8 p-2 text-sm leading-4 tracking-[0.00813rem] hover:bg-gray-200 dark:hover:bg-gray-600 mt-2 h-8 px-[0.625rem] sm:mt-0"
                 type="button"
               >
-                Отмена
+                {t("Отмена")}
               </button>
               <button
                 onClick={handleConfirmClose}
@@ -1493,7 +1496,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
                 type="button"
               >
                 <div className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light"></div>
-                <span className="relative z-10">Закрыть</span>
+                <span className="relative z-10">{t("Закрыть")}</span>
               </button>
             </div>
           </div>

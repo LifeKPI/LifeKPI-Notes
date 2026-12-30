@@ -1,9 +1,11 @@
+import { useLanguage } from '../../i18n';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 const options = [5, 10, 50, 100];
 
 export default function NotesLimitSelect({ value, onChange }: { value: number; onChange: (value: number) => void }) {
+  const { t, language } = useLanguage();
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(() => options.indexOf(value));
   const rootRef = useRef<HTMLDivElement>(null);
@@ -42,7 +44,7 @@ export default function NotesLimitSelect({ value, onChange }: { value: number; o
       <button
         ref={triggerRef}
         type="button"
-        aria-label={`Количество заметок: ${value}`}
+        aria-label={`${t('Количество заметок')}: ${value}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
@@ -62,7 +64,7 @@ export default function NotesLimitSelect({ value, onChange }: { value: number; o
         <div
           id={listId}
           role="listbox"
-          aria-label="Количество заметок"
+          aria-label={t("Количество заметок")}
           className="absolute right-0 top-full z-50 mt-1 min-w-full rounded-lg border border-gray-200 bg-white p-1 shadow-lg dark:border-gray-600 dark:bg-gray-800"
           onKeyDown={(event) => {
             if (event.key === 'Escape') {

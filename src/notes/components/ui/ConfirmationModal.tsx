@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../../i18n';
 import { createPortal } from 'react-dom';
 
 interface ConfirmationModalProps {
@@ -28,6 +29,7 @@ export function ConfirmationModal({
   confirmButtonStyle = 'primary',
   disabled = false,
 }: ConfirmationModalProps) {
+  const { t } = useLanguage();
   if (!isOpen) return null;
 
   const confirmButtonClass = 
@@ -69,7 +71,7 @@ export function ConfirmationModal({
             className="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-100 px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-50 dark:bg-slate-700 dark:text-slate-200"
             type="button"
           >
-            {cancelText}
+            {t(cancelText)}
           </button>
           <button
             onClick={onConfirm}
@@ -79,7 +81,7 @@ export function ConfirmationModal({
           >
             <div className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light"></div>
             <span className="relative z-10">
-              {confirmText}
+              {t(confirmText)}
             </span>
           </button>
         </div>
