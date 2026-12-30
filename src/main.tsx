@@ -21,7 +21,9 @@ function App() {
     <div className="flex min-h-[138.889dvh] flex-col bg-white">
       <header className="notes-standalone-header sticky top-0 z-40 flex items-center justify-between border-b border-slate-200 bg-white/90 px-3 py-2 backdrop-blur sm:px-4">
         <div className="flex items-center gap-2">
-          <img src={`${import.meta.env.BASE_URL}pomodoro-header-logo.png`} alt="" width="28" height="28" className="h-7 w-7" />
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden">
+            <img src={`${import.meta.env.BASE_URL}lifekpi-notes-icon.png?v=2`} alt="" width="28" height="28" className="h-full w-full scale-125 object-contain" />
+          </span>
           <span className="text-sm font-semibold text-slate-900">{ru ? 'LifeKPI Заметки' : 'LifeKPI Notes'}</span>
         </div>
         <div className="relative">
