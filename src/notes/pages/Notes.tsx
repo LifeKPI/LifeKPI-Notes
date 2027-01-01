@@ -1107,7 +1107,7 @@ function Notes() {
   };
 
   return (
-    <ResponsiveWrapper className="flex-1 bg-white" >
+    <ResponsiveWrapper className="flex-1 bg-white dark:bg-slate-950" >
       <div className="mx-auto w-full max-w-5xl" style={{ zoom: 1 / 0.72 }}>
         <div className="flex flex-wrap items-center justify-end gap-2 px-3 pt-6 sm:px-4">
           {!selectedNote && searchExpanded && (
@@ -1124,7 +1124,7 @@ function Notes() {
             </div>
           )}
           {!showTrash && <button type="button" onClick={() => {setSelectedNote(null);setIsEditing(true)}} className="lifekpi-create-action inline-flex min-h-10 items-center rounded-lg bg-[#4169FF] px-4 text-sm font-semibold text-white hover:bg-blue-700">{t("Создать заметку")}</button>}
-          <button type="button" onClick={handleTrashToggle} className={cn("inline-flex min-h-10 items-center gap-2 rounded-lg bg-slate-200 px-4 text-sm font-medium text-slate-700", showTrash ? "hover:bg-slate-300" : "notes-danger-hover")}><Trash2 className="h-4 w-4"/>{showTrash ? t("Все заметки") : t("Корзина")}</button>
+          <button type="button" onClick={handleTrashToggle} className={cn("inline-flex min-h-10 items-center gap-2 rounded-lg bg-slate-200 px-4 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200", showTrash ? "hover:bg-slate-300" : "notes-danger-hover")}><Trash2 className="h-4 w-4"/>{showTrash ? t("Все заметки") : t("Корзина")}</button>
         </div>
       <div className="h-full flex flex-col text-[0.9rem] sm:text-[0.9rem]">
         {/* Main Content */}
