@@ -87,7 +87,6 @@ function Notes() {
       return true;
     }
   });
-  const [trashFiltersExpanded, setTrashFiltersExpanded] = useState(false);
   const [searchExpanded, setSearchExpanded] = useState(() => {
     try {
       const saved = localStorage.getItem('notesSearchExpanded');
@@ -1403,21 +1402,6 @@ function Notes() {
                           <ChevronDown aria-hidden="true" className={`h-3 w-3 transition-transform duration-200 ${categoriesExpanded ? '' : '-rotate-90'}`} />
                         </button>
                       </h3>
-                      {showTrash && (
-                        <button
-                          onClick={() => {
-                            setTrashFiltersExpanded(!trashFiltersExpanded);
-                          }}
-                          className="ml-2 p-0.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded hidden md:inline-flex transition-transform duration-200"
-                        >
-                          <motion.div
-                            animate={{ rotate: trashFiltersExpanded ? 0 : -90 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            <ChevronDown className="w-3 h-3 text-gray-500 dark:text-gray-400" />
-                          </motion.div>
-                        </button>
-                      )}
                     </div>
                     {categoriesExpanded && <div id="notes-category-options">
                     {/* Mobile select for categories with Create button */}
@@ -1561,7 +1545,7 @@ function Notes() {
                       ) : (
                         <>
                           {/* Фильтры для корзины */}
-                          {(trashFiltersExpanded ? allCategories : allCategories.slice(0, 1)).map((category) => (
+                          {allCategories.map((category) => (
                           <button
                             key={category}
                             onClick={() => {
