@@ -7,6 +7,7 @@ import { X, Plus, Bold, Italic, Underline, List, ListOrdered, Link, Code, Image,
 import MDEditor from "../../vendor/md-editor.js"
 import type { Note } from "../../types/notes"
 import NoteSizeIndicator from './NoteSizeIndicator'
+import NotesCategorySelect from './NotesCategorySelect'
 import { 
   calculateNoteSizeInBytes, 
   isNoteSizeExceeded, 
@@ -318,8 +319,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
     }
   }
 
-  const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newCategory = e.target.value
+  const handleCategoryChange = (newCategory: string) => {
     const newFormData = { ...formData, category: newCategory }
     setFormData(newFormData)
     
@@ -1299,27 +1299,13 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
               <label className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-1.5">
                 {t("Категория")}
               </label>
-                <select
+                <NotesCategorySelect
                   value={formData.category}
+                  options={(availableCategories ?? ['Общее', 'Планирование', 'Идеи', 'Работа', 'Личное']).filter(category => category !== 'Все категории')}
                   onChange={handleCategoryChange}
-                className="w-full px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  {availableCategories ? (
-                    availableCategories
-                      .filter(cat => cat !== 'Все категории') // Исключаем "Все категории"
-                      .map(category => (
-                        <option key={category} value={category}>{t(category)}</option>
-                      ))
-                  ) : (
-                    <>
-                      <option value="Общее">{t('Общее')}</option>
-                      <option value="Планирование">{t('Планирование')}</option>
-                      <option value="Идеи">{t('Идеи')}</option>
-                      <option value="Работа">{t('Работа')}</option>
-                      <option value="Личное">{t('Личное')}</option>
-                    </>
-                  )}
-                </select>
+                  label={t('Категория')}
+                  translate={t}
+                />
               </div>
 
             {/* Tags */}
