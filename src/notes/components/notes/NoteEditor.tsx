@@ -55,6 +55,28 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
   const [lastTextColor, setLastTextColor] = useState<string>("#ff0000")
   const [pendingCustomColor, setPendingCustomColor] = useState<string | null>(null)
   const colorPickerRef = useRef<HTMLDivElement | null>(null)
+
+  // Keep the page behind the editor from creating viewport scrollbars while it is open.
+  useEffect(() => {
+    const elements = [document.documentElement, document.body]
+    const previous = elements.map(element => ({
+      element,
+      x: element.style.getPropertyValue('overflow-x'),
+      xPriority: element.style.getPropertyPriority('overflow-x'),
+      y: element.style.getPropertyValue('overflow-y'),
+      yPriority: element.style.getPropertyPriority('overflow-y'),
+    }))
+
+    elements.forEach(element => element.style.setProperty('overflow', 'hidden'))
+    return () => {
+      previous.forEach(({ element, x, xPriority, y, yPriority }) => {
+        if (x) element.style.setProperty('overflow-x', x, xPriority)
+        else element.style.removeProperty('overflow-x')
+        if (y) element.style.setProperty('overflow-y', y, yPriority)
+        else element.style.removeProperty('overflow-y')
+      })
+    }
+  }, [])
   
   // Состояние для истории изменений (отмена/повтор)
   const [history, setHistory] = useState<typeof formData[]>([formData])
@@ -834,7 +856,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
     return (
     <div 
       data-note-editor
-      className={`fixed inset-0 bg-black flex items-center justify-center p-4 z-[60] transition-all duration-300 ease-out ${
+      className={`fixed inset-0 bg-black flex items-center justify-center p-4 z-[60] transition-colors duration-300 ease-out ${
         isAnimating && !isClosing ? 'bg-opacity-50' : 'bg-opacity-0'
       }`}
       onClick={(e) => {
@@ -843,7 +865,7 @@ function NoteEditor({ note, onSave, onClose, onDelete, existingNotes, initialMod
         }
       }}
     >
-      <div className={`bg-white dark:bg-gray-800 shadow-lg w-full flex flex-col transition-all duration-300 ease-out transform md-editor-mobile ${
+      <div className={`bg-white dark:bg-gray-800 shadow-lg w-full flex flex-col transition-[opacity,transform] duration-300 ease-out transform md-editor-mobile ${
         isFullscreenMode 
           ? 'fixed inset-0 rounded-none max-w-none max-h-none z-[70]' 
           : 'rounded-xl max-w-4xl max-h-[90vh]'
