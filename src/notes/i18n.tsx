@@ -78,7 +78,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
   useEffect(() => {
     document.documentElement.lang = language
-    document.title = language === 'en' ? 'LifeKPI Notes' : 'LifeKPI Заметки'
+    document.title = language === 'en' ? 'Notes - LifeKPI' : 'Заметки - LifeKPI'
   }, [language])
   useEffect(() => {
     const sync = (event: StorageEvent) => {
