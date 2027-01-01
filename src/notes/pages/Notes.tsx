@@ -1469,9 +1469,6 @@ function Notes() {
                                               } ${snapshot.isDragging ? 'scale-105' : ''}`}
                                             style={selectedCategory === category ? { zIndex: 0 } : undefined}
                                           >
-                                            {selectedCategory === category && (
-                                              <div className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light"></div>
-                                            )}
                                             {isUserCreated && (
                                               <div
                                                 {...provided.dragHandleProps}
